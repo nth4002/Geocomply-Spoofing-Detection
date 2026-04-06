@@ -1,0 +1,52 @@
+[
+  {
+    "event_id": "e73bcbd7-2754-4609-ad9b-b3c247438ccf",
+    "spoof_score_ml": 0.999837040901184,
+    "explanation": "This event is highly suspicious due to the **mock_location_enabled: true** flag firing the mock provider rule, combined with an unusually precise **sensor_confidence_m: 0.85** that triggered the perfect accuracy rule. The strong GPS signal (**satellites_in_view: 11**) contradicts the need for mock locations, indicating active spoofing. **Confidence: High.**"
+  },
+  {
+    "event_id": "35f210d3-ca6e-4208-9561-34460b7f521c",
+    "spoof_score_ml": 0.999837040901184,
+    "explanation": "This event is highly suspicious due to the **mock_location_enabled: true** flag, which directly triggered the **rule_mock_provider** rule. The **sensor_confidence_m: 0.86** (indicating near-perfect accuracy) is inconsistent with typical GPS variance and triggered **rule_perfect_accuracy**, suggesting a spoofed location. **Confidence: High.**"
+  },
+  {
+    "event_id": "ab6f3d62-d0a9-45ee-83df-34602dbd2731",
+    "spoof_score_ml": 0.999837040901184,
+    "explanation": "This event is highly suspicious due to the active mock location provider (`mock_location_enabled: true`) and the perfect sensor accuracy (`sensor_confidence_m: 0.94`), which together triggered the `rule_mock_provider` and `rule_perfect_accuracy` rules. The device also shows a significant time drift (`time_drift_ms: 716`), further indicating potential location manipulation. **Confidence: High.**"
+  },
+  {
+    "event_id": "c611b61a-63c9-4430-9aee-4720764fa72f",
+    "spoof_score_ml": 0.999837040901184,
+    "explanation": "This event is highly suspicious due to the enabled mock location setting (`\"mock_location_enabled\": true`) and the firing of the `rule_mock_provider` rule, which directly indicates location spoofing. The high satellite count (`\"satellites_in_view\": 12`) and good sensor confidence contradict the mock setting, suggesting a deliberate attempt to forge accurate-seeming coordinates. **Confidence: High.**"
+  },
+  {
+    "event_id": "7936fb85-ecc9-49f6-a102-e9ca09cffa26",
+    "spoof_score_ml": 0.999837040901184,
+    "explanation": "This event shows a high-confidence GPS location (sensor_confidence_m: 0.89, satellites_in_view: 11) that is consistent with the IP country (VN), but the device has mock location enabled (true) and triggered rules for a mock provider and perfect accuracy. This is a **high** confidence indicator of location spoofing."
+  },
+  {
+    "event_id": "63741c36-55e1-47b9-9b78-1a0d6e2812c0",
+    "spoof_score_ml": 0.999837040901184,
+    "explanation": "This event is highly suspicious due to the enabled mock location setting (`\"mock_location_enabled\": true`) and the firing of the `rule_mock_provider` rule, directly indicating location spoofing. The `rule_perfect_accuracy` also fired, which is unusual given the concurrent `\"time_drift_ms\": 2251`. **Confidence: High.**"
+  },
+  {
+    "event_id": "6caf60c6-b557-4d62-b785-070314264d8b",
+    "spoof_score_ml": 0.999837040901184,
+    "explanation": "This event shows high-confidence evidence of location spoofing: mock location is enabled (`mock_location_enabled: true`), a known spoofing app is present (`known_spoof_app_present: true`), and the sensor reports unrealistic precision (`sensor_confidence_m: 0.67`) despite high speed (`speed_kmh: 71.13`). The combination of these exact values results in a **high** confidence assessment of fraud."
+  },
+  {
+    "event_id": "aa4426cd-4946-4359-b3fc-c58a0a3e9bc7",
+    "spoof_score_ml": 0.999837040901184,
+    "explanation": "This event is highly suspicious due to the enabled mock location setting (`\"mock_location_enabled\": true`) and the firing of the `rule_mock_provider` and `rule_perfect_accuracy` rules, despite the sensor reporting an implausibly precise confidence of 1.04 meters. The significant time drift of 2055 ms further indicates potential GPS manipulation. **Confidence: High.**"
+  },
+  {
+    "event_id": "85174e64-fd1b-4dc5-9301-bd160dff3e83",
+    "spoof_score_ml": 0.999837040901184,
+    "explanation": "This event shows high-confidence evidence of location spoofing: mock_location_enabled is true, known_spoof_app_present is true, and sensor_confidence_m is an improbably precise 0.79 meters while traveling at 67.65 km/h. The combination of these exact values and the fired rules indicates a **high** confidence fraudulent event."
+  },
+  {
+    "event_id": "572b8b41-824b-4922-9b9b-8129b1585ecb",
+    "spoof_score_ml": 0.999837040901184,
+    "explanation": "This event is highly suspicious due to the enabled mock location setting (`\"mock_location_enabled\": true`) and the firing of the `rule_mock_provider` and `rule_perfect_accuracy` rules. While the GPS data appears consistent (IP and GPS country match as \"VN\", `\"satellites_in_view\": 10`), the deliberate use of a mock provider overrides this, indicating high-confidence fraud."
+  }
+]

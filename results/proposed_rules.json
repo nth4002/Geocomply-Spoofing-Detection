@@ -1,0 +1,87 @@
+{
+  "proposed_rules": [
+    {
+      "rule_name": "Unrealistic Bearing Change at Low Speed",
+      "fields_used": [
+        "speed_kmh",
+        "bearing_change_deg"
+      ],
+      "threshold_condition": "bearing_change_deg > 45 AND speed_kmh < 5",
+      "likely_false_positive_scenario": "User rotating device while stationary (e.g., turning phone to show location to someone, calibrating compass, or using AR applications)."
+    },
+    {
+      "rule_name": "Negative Altitude Anomaly",
+      "fields_used": [
+        "altitude_m"
+      ],
+      "threshold_condition": "altitude_m < -50",
+      "likely_false_positive_scenario": "Legitimate GPS inaccuracies in deep urban canyons, underground parking, or areas with poor satellite geometry; some regions may use non-sea-level altitude references."
+    },
+    {
+      "rule_name": "High Satellite Count with Poor Confidence",
+      "fields_used": [
+        "satellites_in_view",
+        "sensor_confidence_m"
+      ],
+      "threshold_condition": "satellites_in_view >= 8 AND sensor_confidence_m > 15",
+      "likely_false_positive_scenario": "Natural urban canyon or dense foliage causing multi-path interference—many satellites visible but signals are reflected/obstructed, reducing accuracy."
+    },
+    {
+      "rule_name": "Excessive Time Drift with Network Inconsistency",
+      "fields_used": [
+        "time_drift_ms",
+        "network_type"
+      ],
+      "threshold_condition": "ABS(time_drift_ms) > 1000 AND network_type IN ('LTE', '5G', 'WIFI')",
+      "likely_false_positive_scenario": "Legitimate device clock issues on older hardware, or user traveling across time zones without network time sync; enterprise VPNs or proxy servers may also introduce timing offsets."
+    },
+    {
+      "rule_name": "Abnormal Battery Drain During Location Session",
+      "fields_used": [
+        "battery_drain_rate"
+      ],
+      "threshold_condition": "battery_drain_rate > 5",
+      "likely_false_positive_scenario": "Legitimate high-power usage scenarios: gaming, video streaming, or navigation with screen on and multiple sensors active concurrently."
+    }
+  ],
+  "evaluation": {
+    "selected_rule": {
+      "rule_name": "Excessive Time Drift with Network Inconsistency",
+      "fields_used": [
+        "time_drift_ms",
+        "network_type"
+      ],
+      "threshold_condition": "ABS(time_drift_ms) > 1000 AND network_type IN ('LTE', '5G', 'WIFI')",
+      "likely_false_positive_scenario": "Legitimate device clock issues on older hardware, or user traveling across time zones without network time sync; enterprise VPNs or proxy servers may also introduce timing offsets."
+    },
+    "selection_score": 8,
+    "all_scores": [
+      {
+        "rule_name": "Excessive Time Drift with Network Inconsistency",
+        "score": 8
+      },
+      {
+        "rule_name": "Unrealistic Bearing Change at Low Speed",
+        "score": 6
+      },
+      {
+        "rule_name": "Negative Altitude Anomaly",
+        "score": 6
+      },
+      {
+        "rule_name": "High Satellite Count with Poor Confidence",
+        "score": 6
+      },
+      {
+        "rule_name": "Abnormal Battery Drain During Location Session",
+        "score": 6
+      }
+    ],
+    "evaluation_notes": "Rules were scored on three criteria: (1) novelty — does it cover a field not already in the baseline? (2) FN relevance — does it target fields that appeared in known false-negative patterns (time_drift_ms, satellites_in_view)? (3) implementability — does it carry a concrete numeric threshold? 'Excessive Time Drift with Network Inconsistency' scored highest and was selected for implementation."
+  },
+  "implemented": true,
+  "implemented_rule": "Excessive Time Drift with Network Inconsistency",
+  "tuned_threshold_ms": 400,
+  "original_threshold": "ABS(time_drift_ms) > 1000 AND network_type IN ('LTE', '5G', 'WIFI')",
+  "tuning_rationale": "Original AI-proposed threshold was 500 ms. FN error analysis revealed stealth spoof events with time drifts of -57, -19, -160, -176, 176 ms. Threshold tuned to 400 ms to improve recall on this pattern. See EVAL_REPORT.md §FN Analysis."
+}

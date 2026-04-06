@@ -1,0 +1,41 @@
+How to run GeoComply spoof detection prototype (submission/)
+
+1) Workspace
+- cd /home/phucuy2025/Geocomply/submission
+
+2) Install Python dependencies
+- python3 -m pip install --upgrade pip
+- python3 -m pip install numpy pandas faker scikit-learn xgboost matplotlib openai
+
+3) Generate synthetic dataset
+- python src/generate_data.py
+  * writes: data/train.csv, data/test.csv, data/test_ground_truth_internal.csv
+  * train is labeled (is_spoof); test is unlabeled
+
+4) Rule-based baseline evaluation
+- python src/rules_baseline.py
+  * reads: data/train.csv, data/test.csv
+  * evaluates using is_spoof in train
+  * writes: data/test_rules_results.csv
+
+5) Model training + ML eval
+- python src/model_train_eval.py
+  * reads: data/train.csv, data/test.csv
+  * writes: models/xgb_model.json, data/test_ml_results.csv
+  * writes artifacts: results/pr_curve.png, results/feature_importance.png
+
+6) Optional AI helper (DeepSeek or mock mode)
+- export DEEPSEEK_API_KEY="<your key>"  (or leave unset for mock fallback)
+- python src/ai_helper.py
+  * reads: data/train.csv, data/test_ml_results.csv, data/test_rules_results.csv
+  * writes: results/proposed_rules.json, results/weak_labels.csv, results/explanations.json
+
+7) Output paths
+- data: train/test source and inference outputs
+- models: saved model file
+- results: plots and AI results
+
+8) Notes
+- All scripts assume current working dir is project root (`submission/`).
+- If path imports fail for `rules_baseline`, `model_train_eval` attempts both relative and module import to support `python src/model_train_eval.py`.
+- `requirements.txt` is empty; use the dependencies above.
