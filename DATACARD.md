@@ -40,7 +40,7 @@ This dataset is a synthetic Android location-telemetry dataset built for Part 1 
 
 ## Spoof taxonomy
 
-The synthetic positives mix **five spoof types**, matching the take-home requirement fileciteturn0file0.
+The synthetic positives mix **five spoof types**, matching the take-home requirement.
 
 ### 1) Teleportation
 A session contains a sudden jump between two locations that implies **speed > 600 km/h** using consecutive timestamps.
