@@ -226,7 +226,7 @@ with abrupt location discontinuities.
 
 The `location_note` field explicitly describes the anomaly:
 
-> "Session jumps into Miami ... timing and route continuity break abruptly."
+> "Session jumps into Miami, United States with computed speed 460.9 km/h, far beyond realistic ground travel; timing and route continuity break abruptly."
 
 Although this field is not used by the model, it correctly captures the underlying issue:
 **trajectory discontinuity**. The device appears to "jump" between locations without a
