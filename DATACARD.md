@@ -114,7 +114,7 @@ Interpretation: direct device-risk signal, even when the raw location trace look
 
 ### Spoof rows
 
-- `speed_kmh`: may contain extreme teleportation spikes **>600 km/h**
+- `speed_kmh`: may contain extreme teleportation spikes **>500 km/h**
 - `sensor_confidence_m`: often unnaturally low (**0.5–1.5m**) or perfectly constant within a session
 - `satellites_in_view`: often more constant than real data, sometimes fixed near **11–12**
 - `time_drift_ms`: often shifted upward, commonly **500–2800 ms** in suspicious sessions
