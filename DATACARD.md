@@ -1,6 +1,6 @@
 # DATACARD: Synthetic Android GPS Anti-Spoofing Dataset
 
-This dataset is a synthetic Android location-telemetry dataset built for Part 1 of the GeoComply take-home. It follows the assignment requirement to create labeled train data, unlabeled test data, and an SDK-plausible telemetry schema for GPS spoof detection fileciteturn0file0.
+This dataset is a synthetic Android location-telemetry dataset built for Part 1 of the GeoComply take-home. It follows the assignment requirement to create labeled train data, unlabeled test data, and an SDK-plausible telemetry schema for GPS spoof detection.
 
 ## Files
 
